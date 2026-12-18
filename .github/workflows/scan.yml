@@ -1,3 +1,5 @@
+name: Security scan
+
 on:
   workflow_dispatch:
   workflow_call:
@@ -14,7 +16,7 @@ jobs:
           fetch-depth: 1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -26,7 +28,7 @@ jobs:
           npm run test
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -39,7 +41,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Check for unpinned NPM dependencies
+      - name: Check for unpinned dependencies
         run: |
           chmod +x ./scripts/check-unpinned-dependencies.sh
           ./scripts/check-unpinned-dependencies.sh
