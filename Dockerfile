@@ -1,4 +1,3 @@
-ARG PARENT_VERSION=3.2.4-node24.22.1
 ARG PORT=3000
 ARG PORT_DEBUG=9229
 
@@ -6,10 +5,7 @@ ARG PORT_DEBUG=9229
 # need to trust, left empty here by default.
 FROM scratch AS ca-bundle
 
-FROM defradigital/node-development:${PARENT_VERSION} AS development
-ARG PARENT_VERSION
-LABEL uk.gov.defra.ffc.parent-image=defradigital/node-development:${PARENT_VERSION}
-
+FROM defradigital/node-development:3.2.13-node24.24.0 AS development
 USER root
 
 # Optionally trust a corporate/TLS-inspecting proxy CA. `ca-bundle` is empty
@@ -52,10 +48,7 @@ ENV NODE_ENV=production
 
 RUN npm run build
 
-FROM defradigital/node:${PARENT_VERSION} AS production
-ARG PARENT_VERSION
-LABEL uk.gov.defra.ffc.parent-image=defradigital/node:${PARENT_VERSION}
-
+FROM defradigital/node:3.2.13-node24.24.0 AS production
 ENV TZ="Europe/London"
 
 # Add curl to template.
