@@ -5,7 +5,7 @@ ARG PORT_DEBUG=9229
 # need to trust, left empty here by default.
 FROM scratch AS ca-bundle
 
-FROM defradigital/node-development:3.2.12-node24.23.0 AS development
+FROM defradigital/node-development:3.2.13-node24.24.0 AS development
 USER root
 
 # Optionally trust a corporate/TLS-inspecting proxy CA. `ca-bundle` is empty
@@ -48,7 +48,7 @@ ENV NODE_ENV=production
 
 RUN npm run build
 
-FROM defradigital/node:3.2.12-node24.23.0 AS production
+FROM defradigital/node:3.2.13-node24.24.0 AS production
 ENV TZ="Europe/London"
 
 # Add curl to template.
